@@ -1,0 +1,41 @@
+// FormHub Demo 主題變數（自行設計，不沿用任何既有樣板）
+$fh-primary: #2f5bea;
+$fh-primary-dark: #1f43c2;
+$fh-primary-soft: #eaf0ff;
+$fh-ink: #1d2433;
+$fh-muted: #6b7489;
+$fh-border: #e3e8f2;
+$fh-bg: #f4f6fb;
+$fh-sidebar: #111a33;
+$fh-sidebar-text: #b9c2db;
+$fh-label-bg: #f7f9fd;
+$fh-radius: 12px;
+$fh-topbar-h: 60px;
+$fh-sidebar-w: 248px;
+$fh-sidebar-w-sm: 72px;
+
+// 覆寫 Bootstrap 變數
+$primary: $fh-primary;
+$secondary: #64708a;
+$success: #12a37b;
+$warning: #f0a33a;
+$danger: #e5484d;
+$info: #0ea5c6;
+$body-color: $fh-ink;
+$body-bg: $fh-bg;
+$border-color: $fh-border;
+$font-family-sans-serif: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei",
+  system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$font-size-base: 0.95rem;
+$border-radius: 8px;
+$border-radius-lg: $fh-radius;
+$input-bg: #fff;
+$input-disabled-bg: #f1f3f8;
+$form-select-bg: #fff;
+$form-check-input-border: 1px solid #b3bdd3;
+$input-border-color: #d5dcea;
+$input-focus-border-color: $fh-primary;
+$input-focus-box-shadow: 0 0 0 0.2rem rgba($fh-primary, 0.15);
+$btn-font-weight: 500;
+$table-cell-padding-y: 0.65rem;
+$enable-shadows: false;

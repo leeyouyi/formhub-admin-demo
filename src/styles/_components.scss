@@ -1,0 +1,640 @@
+// 共用元件樣式：卡片、表單格線、表格、分頁、按鈕、對話框、載入動畫…
+
+/* ---------- 區塊標題 ---------- */
+.table-tit {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 1.5rem 0 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: $fh-ink;
+
+  > i:not([class]),
+  > i[class=""] {
+    display: none;
+  }
+  > i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: $fh-primary-soft;
+    color: $fh-primary;
+    font-size: 1rem;
+  }
+  > .btn-item,
+  > .float-lg-end,
+  > .float-end {
+    margin-left: auto;
+    float: none !important;
+    margin-bottom: 0 !important;
+  }
+}
+
+/* ---------- 卡片 ---------- */
+.rim {
+  background: #fff;
+  border: 1px solid $fh-border;
+  border-radius: $fh-radius;
+  padding: 1rem 1.15rem;
+  box-shadow: 0 1px 2px rgba(17, 26, 51, 0.03);
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- 表單格線（標籤 | 欄位） ---------- */
+.edit-form {
+  border: 1px solid $fh-border;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.tb-single-rwd {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid $fh-border;
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  > .td {
+    padding: 0.55rem 0.85rem;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    min-height: 54px;
+
+    &.hd {
+      flex: 0 0 clamp(120px, 22%, 210px);
+      flex-wrap: nowrap;
+      gap: 0;
+      justify-content: flex-end;
+      background: $fh-label-bg;
+      color: #4a5470;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-right: 1px solid $fh-border;
+      text-align: right;
+    }
+    &:not(.hd) {
+      flex: 1 1 0;
+      min-width: 0;
+      > * {
+        flex: 1 1 auto;
+      }
+    }
+    &:not(.hd) + .td.hd {
+      border-left: 1px solid $fh-border;
+    }
+  }
+
+  .form-group {
+    margin: 0;
+    width: 100%;
+  }
+  .td ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .form-check-inline,
+  .hummingbird-base.form-check-inline {
+    margin-right: 0.9rem;
+  }
+}
+
+.star {
+  color: $danger;
+  margin-right: 0.2rem;
+}
+
+@media (max-width: 991.98px) {
+  .tb-single-rwd > .td {
+    &.hd {
+      flex: 0 0 100%;
+      justify-content: flex-start;
+      text-align: left;
+      border-right: 0;
+      min-height: auto;
+      padding-top: 0.6rem;
+      padding-bottom: 0.25rem;
+    }
+    &:not(.hd) {
+      flex: 0 0 100%;
+    }
+    &:not(.hd) + .td.hd {
+      border-left: 0;
+      border-top: 1px solid $fh-border;
+    }
+  }
+}
+
+/* ---------- 表單控制項 ---------- */
+.form-control,
+.form-select,
+.selectpicker {
+  border-radius: 8px !important;
+  min-height: 40px;
+  font-size: 0.95rem !important;
+}
+.form-control::placeholder {
+  color: #a2abbf;
+}
+.bootstrap-select {
+  width: 100%;
+}
+.has-error {
+  .form-control,
+  .form-select,
+  .selectpicker {
+    border-color: $danger;
+  }
+}
+.help-block {
+  display: block;
+  color: $danger;
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+}
+.form-check-input:checked {
+  background-color: $fh-primary;
+  border-color: $fh-primary;
+}
+
+.data-list {
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0.25rem;
+  border: 1px solid $fh-border;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(17, 26, 51, 0.1);
+  position: absolute;
+  z-index: 20;
+  max-height: 240px;
+  overflow-y: auto;
+  .data-list-item {
+    padding: 0.4rem 0.6rem;
+    border-radius: 6px;
+    cursor: pointer;
+    &:hover {
+      background: $fh-primary-soft;
+    }
+  }
+}
+
+.zindex-3 {
+  z-index: 3;
+  position: relative;
+}
+
+/* ---------- 按鈕 ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.45rem 1.1rem;
+  i:empty {
+    display: none;
+  }
+  i:not(:empty),
+  i[class*="icon-"] {
+    display: inline-block;
+  }
+}
+.btn-sm {
+  padding: 0.25rem 0.7rem;
+  font-size: 0.82rem;
+}
+.btn-lg {
+  padding: 0.6rem 2.2rem;
+}
+.btn-default {
+  background: #fff;
+  border: 1px solid $fh-border;
+  color: $fh-ink;
+}
+.btn-warning {
+  color: #fff;
+  &:hover {
+    color: #fff;
+  }
+}
+.btn-primary-line {
+  border: 1px dashed $fh-primary;
+  color: $fh-primary;
+  background: $fh-primary-soft;
+  border-radius: 8px;
+}
+
+.btn-box {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1rem 0 0.5rem;
+}
+.btn-item {
+  display: flex;
+  gap: 0.5rem;
+}
+.inline-flex {
+  display: inline-flex;
+  align-items: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.inline-flex-gap4 {
+  display: inline-flex;
+  gap: 4px;
+}
+
+/* ---------- 表格 ---------- */
+.table-responsive {
+  border-radius: 10px;
+}
+.table.tb-multi {
+  margin-bottom: 0;
+  vertical-align: middle;
+
+  > thead th {
+    background: $fh-label-bg;
+    color: #4a5470;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-align: center;
+    white-space: nowrap;
+    border-bottom: 1px solid $fh-border;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+  > tbody td {
+    text-align: center;
+    word-break: keep-all;
+    border-color: #eef1f7;
+    font-size: 0.92rem;
+  }
+  > tbody tr:hover td {
+    background: #fafbff;
+  }
+  .btn {
+    padding: 0.25rem 0.85rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
+    margin: 0.1rem;
+  }
+  .icon-circle-check {
+    color: $success;
+  }
+  .icon-circle-xmark {
+    color: #a0a8ba;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .table.tb-multi {
+    thead {
+      display: none;
+    }
+    tbody tr {
+      display: block;
+      border: 1px solid $fh-border;
+      border-radius: 10px;
+      margin-bottom: 0.6rem;
+      padding: 0.25rem 0;
+    }
+    tbody td {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: right;
+      border: 0;
+      width: auto !important;
+      &::before {
+        content: attr(data-title);
+        color: $fh-muted;
+        font-weight: 600;
+        text-align: left;
+      }
+    }
+  }
+}
+
+/* ---------- 分頁 ---------- */
+.paginator {
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 0 0.25rem;
+  color: $fh-muted;
+  font-size: 0.88rem;
+
+  .btn-group {
+    gap: 0.25rem;
+  }
+  .btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 8px !important;
+    border: 1px solid $fh-border;
+    background: #fff;
+    color: $fh-muted;
+    &:hover {
+      color: $fh-primary;
+      border-color: $fh-primary;
+    }
+  }
+  .ct_bt {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    select {
+      border: 1px solid $fh-border;
+      border-radius: 6px;
+      padding: 0.15rem 0.3rem;
+      color: $fh-ink;
+    }
+  }
+}
+
+/* ---------- 頁籤 ---------- */
+.nav-tabs {
+  border-bottom: 1px solid $fh-border !important;
+  .nav-link {
+    border: 0 !important;
+    border-bottom: 2px solid transparent !important;
+    color: $fh-muted !important;
+    font-weight: 600;
+    padding: 0.65rem 1.1rem;
+    background: transparent !important;
+    &.active {
+      color: $fh-primary !important;
+      border-bottom-color: $fh-primary !important;
+    }
+  }
+}
+
+/* ---------- 對話框 ---------- */
+.modal {
+  .modal-content {
+    border: 0;
+    border-radius: 14px;
+    box-shadow: 0 24px 60px rgba(17, 26, 51, 0.25);
+  }
+  .modal-header {
+    border-bottom: 1px solid $fh-border;
+    padding: 1rem 1.25rem;
+  }
+  .modal-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+  .modal-footer {
+    border-top: 1px solid $fh-border;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .modal-body {
+    padding: 1.25rem;
+  }
+}
+.modal-backdrop.show {
+  opacity: 0.4;
+}
+
+/* ---------- 手風琴 ---------- */
+.accordion-flush {
+  .accordion-button {
+    font-weight: 600;
+    &:not(.collapsed) {
+      background: $fh-primary-soft;
+      color: $fh-primary;
+      box-shadow: none;
+    }
+  }
+}
+
+/* ---------- 載入動畫 ---------- */
+.fixed-loading-wrap {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background: rgba(244, 246, 251, 0.55);
+  backdrop-filter: blur(1px);
+
+  .fixed-loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    margin: -32px 0 0 -22px;
+    border: 4px solid $fh-primary-soft;
+    border-top-color: $fh-primary;
+    border-radius: 50%;
+    animation: fh-spin 0.8s linear infinite;
+    span {
+      display: none;
+    }
+  }
+  p {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    margin-top: 24px;
+    text-align: center;
+    color: $fh-muted;
+    font-size: 0.85rem;
+  }
+}
+@keyframes fh-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- 樹狀勾選（權限群組） ---------- */
+.hummingbird-base {
+  list-style: none;
+  padding-left: 0;
+  white-space: nowrap;
+  margin: 0;
+
+  ul {
+    list-style: none;
+    padding-left: 1.6rem;
+    margin: 0.15rem 0;
+  }
+  li {
+    padding: 0.2rem 0;
+  }
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    cursor: pointer;
+    margin: 0;
+  }
+  input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: $fh-primary;
+  }
+  /* 部分勾選（子項目只勾了一部分）顯示為橫線 */
+  input[type="checkbox"].indeterminate {
+    appearance: none;
+    -webkit-appearance: none;
+    border-radius: 4px;
+    border: 1px solid $fh-primary;
+    background: $fh-primary
+      url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath d='M4 8h8' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3e%3c/svg%3e")
+      center / 12px no-repeat;
+    cursor: pointer;
+  }
+  .fa {
+    cursor: pointer;
+    color: $fh-muted;
+    margin-right: 0.35rem;
+  }
+  .for-edit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.15rem 0.35rem 0.15rem 0.5rem;
+    border-radius: 8px;
+    .title {
+      color: $fh-ink;
+      text-decoration: none;
+      font-weight: 500;
+      margin-right: 0.35rem;
+    }
+    .btn {
+      padding: 0.12rem 0.6rem;
+      font-size: 0.78rem;
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+    .btn-icon {
+      color: $fh-muted;
+      border: 0;
+      &:hover {
+        color: $danger;
+      }
+    }
+    &:hover,
+    &.active {
+      background: $fh-primary-soft;
+      .btn {
+        opacity: 1;
+      }
+      .title {
+        color: $fh-primary;
+      }
+    }
+  }
+}
+
+/* ---------- 雙欄選取（MultiSelect） ---------- */
+.ms-container {
+  display: flex;
+  gap: 2.25rem;
+  position: relative;
+  &::after {
+    font-family: "bootstrap-icons";
+    content: "\F138";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    color: $fh-muted;
+  }
+  .ms-selectable,
+  .ms-selection {
+    width: 180px;
+  }
+  .ms-list {
+    list-style: none;
+    margin: 0;
+    padding: 0.25rem;
+    height: 220px;
+    overflow-y: auto;
+    border: 1px solid $fh-border;
+    border-radius: 8px;
+    &.ms-focus {
+      border-color: $fh-primary;
+    }
+  }
+  .ms-elem-selectable,
+  .ms-elem-selection {
+    padding: 0.35rem 0.55rem;
+    border-radius: 6px;
+    cursor: pointer;
+    &:hover {
+      background: $fh-primary-soft;
+      color: $fh-primary;
+    }
+    &.disabled {
+      color: #b8bfcf;
+    }
+  }
+}
+.multiple_tit {
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  gap: 2rem;
+}
+
+/* ---------- 日期選擇 ---------- */
+.i-date {
+  position: relative;
+  width: 100%;
+  .react-datepicker-wrapper {
+    width: 100%;
+  }
+}
+.react-datepicker {
+  font-family: inherit;
+  border: 1px solid $fh-border;
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(17, 26, 51, 0.12);
+  overflow: hidden;
+}
+.react-datepicker__header {
+  background: #fff;
+  border-bottom: 1px solid $fh-border;
+}
+.react-datepicker__day--selected,
+.react-datepicker__day--keyboard-selected,
+.react-datepicker__month-text--selected,
+.react-datepicker__year-text--selected {
+  background: $fh-primary !important;
+  color: #fff !important;
+  border-radius: 6px;
+}
+.react-datepicker-popper {
+  z-index: 30;
+}
+.table-condensed {
+  margin: 0 auto 0.25rem;
+  width: auto;
+  th {
+    padding: 0.35rem 0.6rem;
+    cursor: pointer;
+    text-align: center;
+    font-weight: 600;
+  }
+  .prev,
+  .next {
+    color: $fh-muted;
+  }
+}

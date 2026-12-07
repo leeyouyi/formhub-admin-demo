@@ -1,0 +1,291 @@
+// 各頁面專屬樣式
+
+/* ---------- 登入頁 ---------- */
+.login_page {
+  min-height: calc(100vh - 60px);
+  display: flex;
+  align-items: center;
+  background: radial-gradient(
+      circle at 15% 20%,
+      rgba(47, 91, 234, 0.18),
+      transparent 40%
+    ),
+    radial-gradient(circle at 85% 80%, rgba(18, 163, 123, 0.14), transparent 42%),
+    $fh-bg;
+
+  .account-pages {
+    width: 100%;
+    padding: 3rem 0 1rem;
+  }
+  .card {
+    border: 1px solid $fh-border;
+    border-radius: 18px;
+    box-shadow: 0 30px 60px rgba(17, 26, 51, 0.1);
+  }
+  .card-body {
+    padding: 2.25rem !important;
+  }
+  .auth-logo {
+    a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+    }
+    .logobox img {
+      width: 56px;
+      height: 56px;
+    }
+    span {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: $fh-ink;
+    }
+  }
+  .input-group {
+    flex-wrap: nowrap;
+    border: 1px solid #d5dcea;
+    border-radius: 10px;
+    margin: 0.55rem 0;
+    padding: 0.2rem 0.5rem !important;
+    background: #fff;
+    > span:first-child i {
+      color: $fh-muted;
+      font-size: 1.05rem;
+    }
+    .form-control,
+    .selectpicker,
+    .form-select {
+      border: 0 !important;
+      box-shadow: none !important;
+      background-color: transparent;
+    }
+    .code img {
+      height: 38px;
+      border-radius: 6px;
+    }
+    .input-group-iconbtn {
+      cursor: pointer;
+      color: $fh-muted;
+    }
+    .password-eye {
+      cursor: pointer;
+      color: $fh-muted;
+      padding: 0 0.35rem;
+    }
+  }
+  .bootstrap-select {
+    width: 100% !important;
+  }
+  .btn-lg {
+    width: 100%;
+    margin-top: 0.75rem;
+  }
+}
+
+.demo-hint {
+  background: $fh-primary-soft;
+  color: $fh-primary-dark;
+  border-radius: 10px;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.login-ft {
+  background: $fh-bg;
+}
+
+/* ---------- 首頁 ---------- */
+.index-top-well {
+  margin-top: 1.35rem;
+  .wellcome {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    padding: 1.75rem 2rem;
+    background: linear-gradient(120deg, $fh-primary 0%, #5b7cfa 55%, #7a5af8 100%);
+    color: #fff;
+    min-height: 140px;
+
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .title {
+      font-size: 1rem;
+      font-weight: 500;
+      opacity: 0.9;
+      margin-bottom: 0.4rem;
+    }
+    span {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .main-pic {
+      position: absolute;
+      right: 1.5rem;
+      bottom: -6px;
+      height: 150px;
+      opacity: 0.95;
+    }
+  }
+}
+@media (max-width: 767.98px) {
+  .index-top-well .wellcome .main-pic {
+    display: none;
+  }
+}
+
+.list-chart {
+  .row.col-10 {
+    width: 100%;
+    margin: 0;
+  }
+  .recharts-legend-item-text {
+    color: $fh-ink !important;
+  }
+}
+
+/* ---------- 作品集頁面 ---------- */
+.showcase {
+  .lead-card {
+    border-radius: 16px;
+    padding: 1.75rem 2rem;
+    background: #fff;
+    border: 1px solid $fh-border;
+    margin-top: 1.25rem;
+    h3 {
+      font-weight: 700;
+      font-size: 1.35rem;
+    }
+    p {
+      color: #4a5470;
+      margin-bottom: 0;
+    }
+  }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 0.75rem;
+    .stat {
+      background: #fff;
+      border: 1px solid $fh-border;
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      .num {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: $fh-primary;
+      }
+      .label {
+        color: $fh-muted;
+        font-size: 0.85rem;
+      }
+    }
+  }
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 0.75rem;
+    &.cols-2 {
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    }
+    .feature {
+      background: #fff;
+      border: 1px solid $fh-border;
+      border-radius: 12px;
+      padding: 1.1rem 1.2rem;
+      h5 {
+        font-size: 1rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        i {
+          color: $fh-primary;
+        }
+      }
+      p,
+      li {
+        color: #4a5470;
+        font-size: 0.9rem;
+      }
+      ul {
+        padding-left: 1.1rem;
+        margin: 0;
+      }
+    }
+  }
+  .arch {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0.5rem;
+    .layer {
+      flex: 1 1 150px;
+      background: #fff;
+      border: 1px solid $fh-border;
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      .name {
+        font-weight: 700;
+        font-size: 0.95rem;
+      }
+      .path {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.78rem;
+        color: $fh-primary;
+        background: $fh-primary-soft;
+        border-radius: 6px;
+        padding: 0.1rem 0.4rem;
+        display: inline-block;
+        margin: 0.35rem 0;
+      }
+      .desc {
+        color: $fh-muted;
+        font-size: 0.82rem;
+      }
+    }
+    .arrow {
+      display: flex;
+      align-items: center;
+      color: #a2abbf;
+    }
+  }
+  .demo-block {
+    margin-bottom: 1rem;
+    .demo-title {
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .demo-desc {
+      color: $fh-muted;
+      font-size: 0.85rem;
+      margin-bottom: 0.75rem;
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      font-size: 0.8rem;
+      margin: 0.75rem 0 0;
+      overflow-x: auto;
+    }
+  }
+  .tag {
+    display: inline-block;
+    background: $fh-primary-soft;
+    color: $fh-primary-dark;
+    border-radius: 999px;
+    padding: 0.15rem 0.65rem;
+    font-size: 0.8rem;
+    margin: 0 0.3rem 0.3rem 0;
+  }
+}

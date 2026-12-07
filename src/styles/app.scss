@@ -1,0 +1,9 @@
+// FormHub Demo 主題入口：Bootstrap 5 + Bootstrap Icons（皆為 MIT 授權）+ 自訂樣式
+@import "variables";
+@import "bootstrap/scss/bootstrap";
+$bootstrap-icons-font-dir: "../../node_modules/bootstrap-icons/font/fonts";
+@import "bootstrap-icons/font/bootstrap-icons";
+@import "icons";
+@import "layout";
+@import "components";
+@import "pages";

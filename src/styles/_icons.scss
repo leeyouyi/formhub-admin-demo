@@ -1,0 +1,82 @@
+// 把程式碼中的 icon-* class 對應到 Bootstrap Icons（MIT 授權）
+@use "sass:map";
+
+$fh-icon-map: (
+  "angle-down": "chevron-down",
+  "angle-left": "chevron-left",
+  "angle-right": "chevron-right",
+  "angle-up": "chevron-up",
+  "angles-left": "chevron-double-left",
+  "angles-right": "chevron-double-right",
+  "arrow-left-long": "arrow-left",
+  "arrows-rotate-reverse": "arrow-counterclockwise",
+  "bars": "list",
+  "bell-ring": "bell",
+  "building-magnifying-glass": "building",
+  "buildings": "buildings",
+  "bullhorn1": "megaphone",
+  "chart-pie": "pie-chart",
+  "check": "check-lg",
+  "circle-check": "check-circle-fill",
+  "circle-exclamation": "exclamation-circle-fill",
+  "circle-user1": "person-circle",
+  "circle-xmark": "x-circle-fill",
+  "file-circle-exclamation1": "file-earmark-x",
+  "file-lines": "file-earmark-text",
+  "floppy-disk1": "floppy",
+  "gear-complex": "gear",
+  "grid-round-2-plus": "funnel",
+  "house": "house-door",
+  "key": "shield-lock",
+  "list-ul": "list-ul",
+  "lock-keyhole": "lock",
+  "magnifying-glass": "search",
+  "paperclip": "paperclip",
+  "plus": "plus-lg",
+  "right-from-bracket": "box-arrow-right",
+  "sitemap1": "info-circle",
+  "trash-can1": "trash",
+  "user": "person",
+  "code": "code-slash",
+  "layers": "layers",
+  "github": "github",
+  "box": "box-seam",
+);
+
+[class^="icon-"],
+[class*=" icon-"],
+.password-eye,
+.menu-arrow,
+.fa {
+  font-family: "bootstrap-icons" !important;
+  font-style: normal;
+  font-weight: normal !important;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  vertical-align: -0.125em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@each $name, $bi in $fh-icon-map {
+  .icon-#{$name}::before {
+    content: map.get($bootstrap-icons-map, $bi);
+  }
+}
+
+.password-eye::before {
+  content: map.get($bootstrap-icons-map, "eye");
+}
+.show-password .password-eye::before {
+  content: map.get($bootstrap-icons-map, "eye-slash");
+}
+.menu-arrow::before {
+  content: map.get($bootstrap-icons-map, "chevron-right");
+}
+.fa-plus::before {
+  content: map.get($bootstrap-icons-map, "plus-square");
+}
+.fa-minus::before {
+  content: map.get($bootstrap-icons-map, "dash-square");
+}

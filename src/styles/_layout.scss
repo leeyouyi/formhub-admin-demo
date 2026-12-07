@@ -1,0 +1,305 @@
+// 版面：上方工具列、左側選單、內容區、頁尾
+:root {
+  --fh-menu-active: rgba(255, 255, 255, 0.06);
+}
+
+body {
+  background: $fh-bg;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mock-a {
+  cursor: pointer;
+}
+
+/* ---------- 上方工具列 ---------- */
+.navbar-custom {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0 !important;
+  height: $fh-topbar-h;
+  z-index: 1001;
+  background: #fff;
+  border-bottom: 1px solid $fh-border;
+  box-shadow: 0 1px 8px rgba(17, 26, 51, 0.04);
+
+  .container-fluid {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.25rem;
+  }
+
+  .topnav-menu {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+
+    > li {
+      position: relative;
+    }
+  }
+  .topnav-menu-left {
+    order: -1;
+  }
+  .clearfix {
+    display: none;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    height: $fh-topbar-h;
+    padding: 0 0.85rem;
+    color: $fh-muted;
+    cursor: pointer;
+    text-decoration: none;
+    &:hover {
+      color: $fh-primary;
+    }
+    i {
+      font-size: 1.05rem;
+    }
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    width: $fh-sidebar-w - 20px;
+
+    .logo-lg {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    p {
+      margin: 0;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: $fh-ink;
+      white-space: nowrap;
+    }
+  }
+
+  .button-menu-mobile {
+    border: 0;
+    background: transparent;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    color: $fh-muted;
+    font-size: 1.35rem;
+    &:hover {
+      background: $fh-primary-soft;
+      color: $fh-primary;
+    }
+  }
+  .navbar-toggle {
+    display: none !important;
+  }
+
+  .dropdown-toggle::after {
+    display: none;
+  }
+  .profile-dropdown {
+    min-width: 160px;
+    border: 1px solid $fh-border;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(17, 26, 51, 0.12);
+    padding: 0.35rem;
+    .dropdown-item {
+      border-radius: 6px;
+      padding: 0.5rem 0.75rem;
+    }
+  }
+}
+
+/* ---------- 左側選單 ---------- */
+.left-side-menu {
+  position: fixed;
+  top: $fh-topbar-h;
+  bottom: 0;
+  left: 0;
+  width: $fh-sidebar-w;
+  background: $fh-sidebar;
+  overflow-y: auto;
+  z-index: 1000;
+  padding: 1rem 0.75rem;
+  transition: width 0.25s ease;
+
+  .logo-box {
+    display: none;
+  }
+}
+
+#side-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  > li {
+    border-radius: 10px;
+    margin-bottom: 0.35rem;
+    overflow: hidden;
+
+    > a {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.7rem 0.85rem;
+      color: $fh-sidebar-text;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+
+      > i {
+        font-size: 1.05rem;
+        width: 20px;
+        text-align: center;
+      }
+      > span:not(.menu-arrow) {
+        flex: 1;
+      }
+      &:hover,
+      &.active {
+        color: #fff;
+      }
+    }
+  }
+
+  .menu-arrow {
+    font-size: 0.75rem;
+    transition: transform 0.2s ease;
+  }
+
+  .nav-second-level {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0.4rem 0;
+
+    a {
+      display: block;
+      padding: 0.5rem 0.85rem 0.5rem 2.65rem;
+      color: $fh-sidebar-text;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border-radius: 8px;
+      position: relative;
+      &:hover {
+        color: #fff;
+      }
+      &.active {
+        color: #fff;
+        background: rgba($fh-primary, 0.85);
+      }
+    }
+    li {
+      padding: 0 0.35rem;
+    }
+  }
+}
+
+/* ---------- 內容區 ---------- */
+.content-page {
+  margin-left: $fh-sidebar-w;
+  padding: $fh-topbar-h 0 0;
+  min-height: 100vh;
+  transition: margin-left 0.25s ease;
+
+  > .content {
+    padding: 0 1.5rem 0;
+    min-height: calc(100vh - #{$fh-topbar-h});
+    display: flex;
+    flex-direction: column;
+    > .container-fluid {
+      flex: 1;
+    }
+  }
+}
+
+/* 收合選單（桌機） */
+[data-sidebar-size="condensed"] {
+  .left-side-menu {
+    width: $fh-sidebar-w-sm;
+    overflow: visible;
+
+    #side-menu > li > a {
+      justify-content: center;
+      > span {
+        display: none;
+      }
+    }
+    .collapse {
+      display: none !important;
+    }
+  }
+  .content-page {
+    margin-left: $fh-sidebar-w-sm;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .left-side-menu {
+    box-shadow: 8px 0 30px rgba(17, 26, 51, 0.3);
+  }
+  .content-page {
+    margin-left: 0 !important;
+    > .content {
+      padding: 0 0.75rem;
+    }
+  }
+  .navbar-custom {
+    .logo {
+      width: auto;
+      p {
+        font-size: 0.95rem;
+      }
+    }
+    .pro-user-name {
+      display: none;
+    }
+  }
+}
+
+/* ---------- 頁面標題列 ---------- */
+.page-title-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 1.35rem 0 0.75rem;
+
+  .page-title {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: $fh-ink;
+  }
+  .breadcrumb {
+    font-size: 0.85rem;
+    .breadcrumb-item {
+      color: $fh-muted;
+      &.active {
+        color: $fh-primary;
+      }
+      a {
+        color: $fh-muted;
+        text-decoration: none;
+      }
+    }
+  }
+}
+
+/* ---------- 頁尾 ---------- */
+.footer {
+  padding: 1.5rem 0;
+  color: #98a1b6;
+  font-size: 0.8rem;
+  text-align: center;
+}
